@@ -27,6 +27,28 @@
             <label for="role" class="form-label">Role <span class="text-muted">(optional)</span></label>
             <input id="role" type="text" name="role" class="form-control" maxlength="200" value="<%= record.role %>">
           </div>
+          <% if (user.is_admin) { %>
+            <hr>
+            <h2 class="h5">Account</h2>
+            <% if (!record.account_id) { %>
+              <p class="text-muted">This existing record has no login account yet. Add one to let its employee sign in.</p>
+            <% } %>
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input id="username" type="text" name="username" class="form-control" minlength="3" maxlength="50" value="<%= record.account_username || '' %>" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label"><%= record.account_id ? 'New password (optional)' : 'Password' %></label>
+              <input id="password" type="password" name="password" class="form-control" minlength="8" maxlength="72" <%= record.account_id ? '' : 'required' %>>
+              <% if (record.account_id) { %>
+                <div class="form-text">Leave blank to keep the current password.</div>
+              <% } %>
+            </div>
+            <div class="form-check mb-3">
+              <input id="is_admin" type="checkbox" name="is_admin" class="form-check-input" <%= record.is_admin ? 'checked' : '' %>>
+              <label for="is_admin" class="form-check-label">Admin account</label>
+            </div>
+          <% } %>
           <button type="submit" class="btn btn-primary w-100">Save Changes</button>
         </form>
         <div class="text-center">
